@@ -48,8 +48,12 @@
     {%- if tab_ids.size == 0 -%}
       {%- comment -%} No collections chosen yet: show all products as a single grid. {%- endcomment -%}
       <div class="dt-product-grid">
-        {%- for product in collections.all.products limit: limit -%}
+        {%- assign shown = 0 -%}
+        {%- for product in collections.all.products -%}
+          {%- unless product.available -%}{%- continue -%}{%- endunless -%}
           {%- render 'product-card', product: product -%}
+          {%- assign shown = shown | plus: 1 -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
         {%- endfor -%}
       </div>
     {%- endif -%}
@@ -69,11 +73,17 @@
         {%- if c == blank -%}
           <p class="dt-empty">Choose a collection for the “{{ block.settings.label | escape }}” tab in the theme editor.</p>
         {%- else -%}
-          {%- for product in c.products limit: limit -%}
+          {%- comment -%} Skip sold-out products; keep going until the tab is full. {%- endcomment -%}
+          {%- assign shown = 0 -%}
+          {%- for product in c.products -%}
+            {%- unless product.available -%}{%- continue -%}{%- endunless -%}
             {%- render 'product-card', product: product -%}
-          {%- else -%}
-            <p class="dt-empty">No products in “{{ c.title | escape }}” yet.</p>
+            {%- assign shown = shown | plus: 1 -%}
+            {%- if shown >= limit -%}{%- break -%}{%- endif -%}
           {%- endfor -%}
+          {%- if shown == 0 -%}
+            <p class="dt-empty">No products in stock in “{{ c.title | escape }}” right now.</p>
+          {%- endif -%}
         {%- endif -%}
       </div>
     {%- endfor -%}

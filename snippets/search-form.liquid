@@ -1,10 +1,13 @@
 {%- doc -%}
   Product search form used in the header, mobile drawer and search page.
 
-  The category select lists the store's product types. When a type is chosen,
-  theme.js narrows the query with `product_type:"<type>"`.
+  The category select lists `categories` (collections) when given, otherwise
+  the store's product types. With a collection chosen, theme.js opens the
+  collection when the search box is empty, or narrows the search to that
+  collection's product types. With a type chosen, it adds `product_type:"<type>"`.
 
   @param {string} id_prefix - Unique prefix for input ids
+  @param {object[]} [categories] - Collections for the category select
   @param {boolean} [compact] - Hide the category select
   @param {string} [placeholder] - Input placeholder
   @param {string} [class] - Extra CSS class
@@ -24,7 +27,23 @@
   data-search-form
 >
   {%- unless compact -%}
-    {%- if shop.types.size > 0 -%}
+    {%- if categories.size > 0 -%}
+      <label for="{{ id_prefix }}-cat" class="visually-hidden">Category</label>
+      <select id="{{ id_prefix }}-cat" class="dt-search__cat" data-search-collection>
+        <option value="">All categories</option>
+        {%- for c in categories -%}
+          <option
+            value="{{ c.url }}"
+            data-types="{{ c.all_types | join: '|' | escape }}"
+            {% if collection.handle == c.handle %}
+              selected
+            {% endif %}
+          >
+            {{- c.title | remove: ' - Homepage' | remove: ' Homepage' | remove: ' homepage' | escape -}}
+          </option>
+        {%- endfor -%}
+      </select>
+    {%- elsif shop.types.size > 0 -%}
       <label for="{{ id_prefix }}-cat" class="visually-hidden">Category</label>
       <select id="{{ id_prefix }}-cat" class="dt-search__cat" data-search-type>
         <option value="">All categories</option>

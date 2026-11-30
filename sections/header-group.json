@@ -24,7 +24,17 @@
         "menu": "main-menu",
         "show_shop_all": true,
         "highlight_title": "Deals",
-        "wishlist_url": ""
+        "wishlist_url": "",
+        "search_collections": [
+          "video-cards-homepage",
+          "processors-homepage",
+          "motherboards-homepage",
+          "memory-homepage",
+          "storage-homepage",
+          "monitor-homepage",
+          "desktop-pc-homepage",
+          "notebook-homepage"
+        ]
       }
     }
   },

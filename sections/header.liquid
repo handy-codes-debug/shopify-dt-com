@@ -56,7 +56,7 @@
       {%- endif -%}
     </a>
 
-    {%- render 'search-form', id_prefix: 'hdr', class: 'dt-header__search' -%}
+    {%- render 'search-form', id_prefix: 'hdr', class: 'dt-header__search', categories: section.settings.search_collections -%}
 
     <nav class="dt-header__actions" aria-label="Account">
       {%- if shop.customer_accounts_enabled -%}
@@ -290,6 +290,16 @@
       "id": "wishlist_url",
       "label": "Wishlist link",
       "info": "Shows the heart icon when set."
+    },
+    {
+      "type": "header",
+      "content": "Search"
+    },
+    {
+      "type": "collection_list",
+      "id": "search_collections",
+      "label": "Search category dropdown",
+      "info": "Listed after “All categories”. Leave empty to list product types instead."
     }
   ]
 }

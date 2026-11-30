@@ -44,11 +44,37 @@
   /* ---------- Search: category select narrows by product type ---------- */
   function initSearchForms() {
     document.querySelectorAll('[data-search-form]').forEach(function (form) {
-      form.addEventListener('submit', function () {
-        var select = form.querySelector('[data-search-type]');
+      form.addEventListener('submit', function (event) {
         var input = form.querySelector('input[name="q"]');
-        if (!select || !input || !select.value) return;
-        var terms = input.value.replace(/\s*product_type:"[^"]*"/g, '').trim();
+        if (!input) return;
+        var terms = input.value
+          .replace(/\(?\s*product_type:"[^"]*"(\s+OR\s+product_type:"[^"]*")*\s*\)?/g, '')
+          .trim();
+
+        // Collection dropdown (header): empty search opens the collection,
+        // otherwise the search is narrowed to that collection's product types.
+        var colSelect = form.querySelector('[data-search-collection]');
+        if (colSelect && colSelect.value) {
+          if (!terms) {
+            event.preventDefault();
+            window.location.href = colSelect.value;
+            return;
+          }
+          var opt = colSelect.options[colSelect.selectedIndex];
+          var types = (opt.getAttribute('data-types') || '').split('|').filter(Boolean);
+          if (types.length === 1) {
+            input.value = terms + ' product_type:"' + types[0] + '"';
+          } else if (types.length > 1) {
+            input.value = terms + ' (' + types.map(function (t) { return 'product_type:"' + t + '"'; }).join(' OR ') + ')';
+          } else {
+            input.value = terms;
+          }
+          return;
+        }
+
+        // Product type dropdown (fallback when no collections are set).
+        var select = form.querySelector('[data-search-type]');
+        if (!select || !select.value) return;
         input.value = (terms ? terms + ' ' : '') + 'product_type:"' + select.value + '"';
       });
     });

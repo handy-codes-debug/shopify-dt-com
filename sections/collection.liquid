@@ -59,14 +59,23 @@
         -%}
 
         <div class="dt-product-grid dt-product-grid--results" data-product-grid>
+          {%- assign shown = 0 -%}
           {%- for product in collection.products -%}
+            {%- unless product.available -%}{%- continue -%}{%- endunless -%}
             {%- render 'product-card', product: product -%}
-          {%- else -%}
-            <div class="dt-empty dt-empty--panel">
-              <p>No products match these filters.</p>
-              <a href="{{ collection.url }}" class="dt-btn dt-btn--outline">Clear filters</a>
-            </div>
+            {%- assign shown = shown | plus: 1 -%}
           {%- endfor -%}
+          {%- if shown == 0 -%}
+            <div class="dt-empty dt-empty--panel">
+              {%- if paginate.next -%}
+                <p>Everything on this page is sold out.</p>
+                <a href="{{ paginate.next.url }}" class="dt-btn dt-btn--outline">Next page</a>
+              {%- else -%}
+                <p>No in-stock products match these filters.</p>
+                <a href="{{ collection.url }}" class="dt-btn dt-btn--outline">Clear filters</a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </div>
 
         {%- render 'pagination', paginate: paginate -%}

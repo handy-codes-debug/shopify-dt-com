@@ -58,7 +58,10 @@
           -%}
 
           <div class="dt-product-grid dt-product-grid--results" data-product-grid>
+            {%- assign shown = 0 -%}
             {%- for result in search.results -%}
+              {%- if result.object_type == 'product' and result.available == false -%}{%- continue -%}{%- endif -%}
+              {%- assign shown = shown | plus: 1 -%}
               {%- if result.object_type == 'product' -%}
                 {%- render 'product-card', product: result -%}
               {%- else -%}
@@ -71,12 +74,18 @@
                   {%- endif -%}
                 </a>
               {%- endif -%}
-            {%- else -%}
-              <div class="dt-empty dt-empty--panel">
-                <p>No results for “{{ terms }}”. Try a part number, a brand, or fewer words.</p>
-                <a href="{{ routes.all_products_collection_url }}" class="dt-btn dt-btn--outline">Browse all products</a>
-              </div>
             {%- endfor -%}
+            {%- if shown == 0 -%}
+              <div class="dt-empty dt-empty--panel">
+                {%- if paginate.next -%}
+                  <p>Everything on this page is sold out.</p>
+                  <a href="{{ paginate.next.url }}" class="dt-btn dt-btn--outline">Next page</a>
+                {%- else -%}
+                  <p>No in-stock results for “{{ terms }}”. Try a part number, a brand, or fewer words.</p>
+                  <a href="{{ routes.all_products_collection_url }}" class="dt-btn dt-btn--outline">Browse all products</a>
+                {%- endif -%}
+              </div>
+            {%- endif -%}
           </div>
 
           {%- render 'pagination', paginate: paginate -%}

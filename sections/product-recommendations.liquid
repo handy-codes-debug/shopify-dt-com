@@ -9,13 +9,24 @@
   data-recommendations
   data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}&intent={{ section.settings.intent }}"
 >
-  {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+  {%- liquid
+    assign in_stock = 0
+    if recommendations.performed?
+      for p in recommendations.products
+        if p.available
+          assign in_stock = in_stock | plus: 1
+        endif
+      endfor
+    endif
+  -%}
+  {%- if in_stock > 0 -%}
     <h2 class="dt-h2 dt-h2--sm">{{ section.settings.heading | escape }}</h2>
     {%- if section.settings.subheading != blank -%}
       <p class="dt-muted dt-recs__sub">{{ section.settings.subheading | escape }}</p>
     {%- endif -%}
     <div class="dt-product-grid">
       {%- for product in recommendations.products -%}
+        {%- unless product.available -%}{%- continue -%}{%- endunless -%}
         {%- render 'product-card', product: product -%}
       {%- endfor -%}
     </div>

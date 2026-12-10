@@ -4,8 +4,17 @@
   image with a floating “Deal of the day” card.
 {% endcomment %}
 
-{%- assign deal = section.settings.deal_product -%}
-{%- assign spotlight = section.settings.featured_product -%}
+{%- liquid
+  # Sold-out products are not shown: the hero falls back to the image.
+  assign deal = section.settings.deal_product
+  if deal != blank and deal.available == false
+    assign deal = nil
+  endif
+  assign spotlight = section.settings.featured_product
+  if spotlight != blank and spotlight.available == false
+    assign spotlight = nil
+  endif
+-%}
 
 <section class="dt-hero">
   <div class="dt-container dt-hero__inner">

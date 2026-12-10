@@ -1418,6 +1418,96 @@ button {
   }
 }
 
+/* Full-width image banner (edge to edge, no outer margin) */
+.dt-img-banner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--dt-ink);
+  color: #fff;
+}
+.dt-img-banner > * {
+  grid-area: 1 / 1;
+}
+.dt-img-banner__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.dt-img-banner--small { min-height: 320px; }
+.dt-img-banner--medium { min-height: 460px; }
+.dt-img-banner--large { min-height: 620px; }
+.dt-img-banner--small .dt-img-banner__media,
+.dt-img-banner--medium .dt-img-banner__media,
+.dt-img-banner--large .dt-img-banner__media {
+  position: absolute;
+  inset: 0;
+}
+.dt-img-banner--adapt .dt-img-banner__media img {
+  height: auto;
+}
+.dt-img-banner__link {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.dt-img-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(15, 16, 19, 0.9) 0%, rgba(15, 16, 19, var(--dt-img-banner-overlay, 0.5)) 55%, rgba(15, 16, 19, calc(var(--dt-img-banner-overlay, 0.5) * 0.4)) 100%);
+}
+.dt-img-banner--center .dt-img-banner__overlay {
+  background: rgba(15, 16, 19, var(--dt-img-banner-overlay, 0.5));
+}
+.dt-img-banner__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding-block: 56px;
+}
+.dt-img-banner--center .dt-img-banner__content {
+  justify-content: center;
+  text-align: center;
+}
+.dt-img-banner__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+.dt-img-banner--center .dt-img-banner__copy {
+  align-items: center;
+}
+.dt-img-banner--center .dt-promo__tag {
+  align-self: center;
+}
+.dt-img-banner__title {
+  margin: 0;
+  font-family: var(--dt-font-display);
+  font-weight: 700;
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+}
+.dt-img-banner__text {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #E4E4E7;
+}
+@media (max-width: 749px) {
+  .dt-img-banner--small { min-height: 260px; }
+  .dt-img-banner--medium { min-height: 380px; }
+  .dt-img-banner--large { min-height: 480px; }
+  .dt-img-banner__content { padding-block: 40px; }
+  .dt-img-banner__overlay { background: rgba(15, 16, 19, 0.75); }
+}
+
 /* Hero: featured product spotlight */
 .dt-spotlight {
   display: flex;
@@ -1487,6 +1577,7 @@ button {
   text-decoration: none;
   display: -webkit-box;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }

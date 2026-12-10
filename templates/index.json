@@ -330,10 +330,10 @@
     }
   },
   "order": [
+    "boxing_day",
     "hero",
     "trust",
     "categories",
-    "boxing_day",
     "promo",
     "top_deals",
     "confidence",

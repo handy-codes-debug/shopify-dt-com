@@ -24,7 +24,9 @@
         "bullet_2": "Secure checkout",
         "bullet_3": "30-day returns",
         "deal_product": "",
-        "deal_label": "Deal of the day"
+        "deal_label": "Deal of the day",
+        "featured_product": "",
+        "spotlight_label": "Featured deal"
       }
     },
     "trust": {
@@ -174,8 +176,23 @@
         "link": "/collections/all"
       }
     },
+    "boxing_day": {
+      "type": "promo-banner",
+      "settings": {
+        "tag": "Boxing Day Sale · Starts Dec 26",
+        "heading": "Boxing Day deals on GPUs, CPUs, monitors and full builds.",
+        "text": "Our biggest markdowns of the year on the parts you've been watching. Limited stock — once it's gone, it's gone.",
+        "button_1_label": "Shop Boxing Day deals",
+        "button_1_link": "shopify://collections/on-sale",
+        "button_2_label": "Browse all categories",
+        "button_2_link": "/collections/all",
+        "background_asset": "boxing-day-bg.jpg",
+        "overlay": 55
+      }
+    },
     "promo": {
       "type": "promo-banner",
+      "disabled": true,
       "settings": {
         "tag": "Black Friday · Starts Nov 27",
         "heading": "Black Friday deals on GPUs, CPUs and full build bundles.",
@@ -316,6 +333,7 @@
     "hero",
     "trust",
     "categories",
+    "boxing_day",
     "promo",
     "top_deals",
     "confidence",

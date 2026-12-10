@@ -9,8 +9,26 @@
  */
 {
   "sections": {
+    "boxing_day": {
+      "type": "image-banner",
+      "settings": {
+        "image_asset": "boxing-day-bg.jpg",
+        "height": "medium",
+        "link": "shopify://collections/on-sale",
+        "tag": "Boxing Day Sale has ON",
+        "heading": "Boxing Day deals on GPUs, CPUs, monitors and full builds.",
+        "text": "Our biggest markdowns of the year on the parts you've been watching. Limited stock — once it's gone, it's gone.",
+        "text_position": "left",
+        "button_1_label": "Shop Boxing Day deals",
+        "button_1_link": "shopify://collections/on-sale",
+        "button_2_label": "Browse all categories",
+        "button_2_link": "/collections/all",
+        "overlay": 50
+      }
+    },
     "hero": {
       "type": "hero",
+      "disabled": true,
       "settings": {
         "eyebrow": "dealtargets.com · PC components",
         "heading": "Lock onto better deals for your",
@@ -23,10 +41,10 @@
         "bullet_1": "Fast US shipping",
         "bullet_2": "Secure checkout",
         "bullet_3": "30-day returns",
-        "deal_product": "",
-        "deal_label": "Deal of the day",
         "featured_product": "",
-        "spotlight_label": "Featured deal"
+        "spotlight_label": "Featured deal",
+        "deal_product": "",
+        "deal_label": "Deal of the day"
       }
     },
     "trust": {
@@ -176,23 +194,6 @@
         "link": "/collections/all"
       }
     },
-    "boxing_day": {
-      "type": "image-banner",
-      "settings": {
-        "image_asset": "boxing-day-bg.jpg",
-        "height": "medium",
-        "link": "shopify://collections/on-sale",
-        "tag": "Boxing Day Sale · Starts Dec 26",
-        "heading": "Boxing Day deals on GPUs, CPUs, monitors and full builds.",
-        "text": "Our biggest markdowns of the year on the parts you've been watching. Limited stock — once it's gone, it's gone.",
-        "text_position": "left",
-        "button_1_label": "Shop Boxing Day deals",
-        "button_1_link": "shopify://collections/on-sale",
-        "button_2_label": "Browse all categories",
-        "button_2_link": "/collections/all",
-        "overlay": 50
-      }
-    },
     "promo": {
       "type": "promo-banner",
       "disabled": true,
@@ -203,7 +204,9 @@
         "button_1_label": "Preview the deals",
         "button_1_link": "",
         "button_2_label": "Get early access",
-        "button_2_link": ""
+        "button_2_link": "",
+        "background_asset": "",
+        "overlay": 55
       }
     },
     "top_deals": {

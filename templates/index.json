@@ -177,17 +177,20 @@
       }
     },
     "boxing_day": {
-      "type": "promo-banner",
+      "type": "image-banner",
       "settings": {
+        "image_asset": "boxing-day-bg.jpg",
+        "height": "medium",
+        "link": "shopify://collections/on-sale",
         "tag": "Boxing Day Sale · Starts Dec 26",
         "heading": "Boxing Day deals on GPUs, CPUs, monitors and full builds.",
         "text": "Our biggest markdowns of the year on the parts you've been watching. Limited stock — once it's gone, it's gone.",
+        "text_position": "left",
         "button_1_label": "Shop Boxing Day deals",
         "button_1_link": "shopify://collections/on-sale",
         "button_2_label": "Browse all categories",
         "button_2_link": "/collections/all",
-        "background_asset": "boxing-day-bg.jpg",
-        "overlay": 55
+        "overlay": 50
       }
     },
     "promo": {

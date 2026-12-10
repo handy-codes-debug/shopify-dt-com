@@ -21,7 +21,7 @@
         | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '100vw', widths: '750, 1100, 1500, 1800, 2400', alt: s.heading
       }}
     {%- elsif s.image_asset != blank -%}
-      <img src="{{ s.image_asset | asset_url }}" alt="{{ s.heading | escape }}" loading="eager" fetchpriority="high">
+      <img src="{{ s.image_asset | asset_url }}" alt="{{ s.heading | escape }}" width="1600" height="1068" loading="eager" fetchpriority="high">
     {%- endif -%}
   </div>
 

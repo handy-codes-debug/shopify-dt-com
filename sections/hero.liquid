@@ -1,9 +1,11 @@
 {% comment %}
-  Home hero: dark band with headline, CTAs, trust bullets, hero image and a
-  floating “Deal of the day” product card.
+  Home hero: dark band with headline, CTAs and trust bullets. The right side
+  shows a featured product spotlight when one is chosen; otherwise the hero
+  image with a floating “Deal of the day” card.
 {% endcomment %}
 
 {%- assign deal = section.settings.deal_product -%}
+{%- assign spotlight = section.settings.featured_product -%}
 
 <section class="dt-hero">
   <div class="dt-container dt-hero__inner">
@@ -48,6 +50,61 @@
     </div>
 
     <div class="dt-hero__visual">
+      {%- if spotlight != blank -%}
+        {%- liquid
+          assign sp_variant = spotlight.selected_or_first_available_variant
+          assign sp_on_sale = false
+          if spotlight.compare_at_price > spotlight.price
+            assign sp_on_sale = true
+            assign sp_saving = spotlight.compare_at_price | minus: spotlight.price
+          endif
+        -%}
+        <div class="dt-spotlight">
+          <a href="{{ spotlight.url }}" class="dt-spotlight__media" tabindex="-1" aria-hidden="true">
+            {%- if section.settings.spotlight_label != blank -%}
+              <span class="dt-spotlight__label">{{ section.settings.spotlight_label | escape }}</span>
+            {%- endif -%}
+            {%- if sp_on_sale -%}
+              <span class="dt-spotlight__save">Save {{ sp_saving | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+            {%- if spotlight.featured_media -%}
+              {{
+                spotlight.featured_media
+                | image_url: width: 1000
+                | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 40vw, 100vw', widths: '400, 600, 800, 1000', alt: spotlight.title
+              }}
+            {%- else -%}
+              {%- render 'icon', guess: spotlight.type, size: 160, stroke: 0.9 -%}
+            {%- endif -%}
+          </a>
+          <div class="dt-spotlight__body">
+            {%- if spotlight.vendor != blank -%}
+              <span class="dt-spotlight__vendor">{{ spotlight.vendor | escape }}</span>
+            {%- endif -%}
+            <a href="{{ spotlight.url }}" class="dt-spotlight__title">{{ spotlight.title | escape }}</a>
+            <div class="dt-spotlight__price">
+              <span class="dt-spotlight__now">{{ spotlight.price | money }}</span>
+              {%- if sp_on_sale -%}
+                <s class="dt-spotlight__was">{{ spotlight.compare_at_price | money }}</s>
+              {%- endif -%}
+            </div>
+            <div class="dt-spotlight__actions">
+              {%- if spotlight.available and spotlight.has_only_default_variant -%}
+                {%- form 'product', spotlight, class: 'dt-spotlight__form' -%}
+                  <input type="hidden" name="id" value="{{ sp_variant.id }}">
+                  <button type="submit" class="dt-btn dt-btn--accent">Add to cart</button>
+                {%- endform -%}
+                <a href="{{ spotlight.url }}" class="dt-btn dt-btn--outline">View details</a>
+              {%- elsif spotlight.available -%}
+                <a href="{{ spotlight.url }}" class="dt-btn dt-btn--accent">Choose options</a>
+              {%- else -%}
+                <span class="dt-spotlight__soldout">Sold out</span>
+                <a href="{{ spotlight.url }}" class="dt-btn dt-btn--outline">View details</a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- else -%}
       <div class="dt-hero__media">
         {%- if section.settings.image -%}
           {{
@@ -77,6 +134,7 @@
             <span class="dt-hero__deal-price">{{ deal.price | money }}</span>
           </span>
         </a>
+      {%- endif -%}
       {%- endif -%}
     </div>
   </div>
@@ -158,7 +216,23 @@
     },
     {
       "type": "header",
-      "content": "Visual"
+      "content": "Featured product"
+    },
+    {
+      "type": "product",
+      "id": "featured_product",
+      "label": "Featured product",
+      "info": "Shown as a large product spotlight in place of the hero image."
+    },
+    {
+      "type": "text",
+      "id": "spotlight_label",
+      "label": "Spotlight label",
+      "default": "Featured deal"
+    },
+    {
+      "type": "header",
+      "content": "Visual (when no featured product is set)"
     },
     {
       "type": "image_picker",

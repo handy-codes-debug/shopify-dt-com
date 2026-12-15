@@ -1508,6 +1508,34 @@ button {
   .dt-img-banner__overlay { background: rgba(15, 16, 19, 0.75); }
 }
 
+/* Featured products: stacked lists */
+.dt-deal-group + .dt-deal-group {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--dt-line);
+}
+.dt-deal-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+.dt-deal-group__title {
+  margin: 0;
+  font-family: var(--dt-font-display);
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+@media (max-width: 749px) {
+  .dt-deal-group + .dt-deal-group {
+    margin-top: 32px;
+    padding-top: 28px;
+  }
+}
+
 /* Hero: featured product spotlight */
 .dt-spotlight {
   display: flex;

@@ -1,12 +1,18 @@
 {% comment %}
-  “Today's top deals”: tabbed product grids. Each block is a tab showing one
-  collection (e.g. Best sellers / New arrivals / On sale).
+  “Today's top deals”: product grids, one per block (e.g. Best sellers /
+  New arrivals / On sale). Layout “Tabs” shows one list at a time; layout
+  “Stacked” shows every list at once, each under its own heading.
+  Sold-out products are skipped.
 {% endcomment %}
 
 {%- liquid
   assign limit = section.settings.products_to_show
+  assign stacked = false
+  if section.settings.layout == 'stacked'
+    assign stacked = true
+  endif
 
-  # Each tab shows ONLY its own collection. Tabs without a collection are
+  # Each list shows ONLY its own collection. Blocks without a collection are
   # skipped on the storefront (shown with a hint in the theme editor).
   assign tab_ids = ''
   for block in section.blocks
@@ -17,11 +23,11 @@
   assign tab_ids = tab_ids | split: ','
 -%}
 
-<section class="dt-section" data-tabs>
+<section class="dt-section"{% unless stacked %} data-tabs{% endunless %}>
   <div class="dt-container">
     <div class="dt-section-head">
       <h2 class="dt-h2">{{ section.settings.heading | escape }}</h2>
-      {%- if tab_ids.size > 1 -%}
+      {%- if stacked == false and tab_ids.size > 1 -%}
         <div class="dt-segmented" role="tablist" aria-label="Product lists">
           {%- for block in section.blocks -%}
             {%- unless tab_ids contains block.id -%}{%- continue -%}{%- endunless -%}
@@ -46,7 +52,7 @@
     </div>
 
     {%- if tab_ids.size == 0 -%}
-      {%- comment -%} No collections chosen yet: show all products as a single grid. {%- endcomment -%}
+      {%- comment -%} No collections chosen yet: show all in-stock products as a single grid. {%- endcomment -%}
       <div class="dt-product-grid">
         {%- assign shown = 0 -%}
         {%- for product in collections.all.products -%}
@@ -61,19 +67,12 @@
     {%- for block in section.blocks -%}
       {%- unless tab_ids contains block.id -%}{%- continue -%}{%- endunless -%}
       {%- assign c = block.settings.collection -%}
-      <div
-        class="dt-product-grid"
-        role="tabpanel"
-        id="Panel-{{ block.id }}"
-        aria-labelledby="Tab-{{ block.id }}"
-        {% unless block.id == tab_ids.first %}
-          hidden
-        {% endunless %}
-      >
+
+      {%- capture grid -%}
         {%- if c == blank -%}
-          <p class="dt-empty">Choose a collection for the “{{ block.settings.label | escape }}” tab in the theme editor.</p>
+          <p class="dt-empty">Choose a collection for “{{ block.settings.label | escape }}” in the theme editor.</p>
         {%- else -%}
-          {%- comment -%} Skip sold-out products; keep going until the tab is full. {%- endcomment -%}
+          {%- comment -%} Skip sold-out products; keep going until the list is full. {%- endcomment -%}
           {%- assign shown = 0 -%}
           {%- for product in c.products -%}
             {%- unless product.available -%}{%- continue -%}{%- endunless -%}
@@ -85,7 +84,31 @@
             <p class="dt-empty">No products in stock in “{{ c.title | escape }}” right now.</p>
           {%- endif -%}
         {%- endif -%}
-      </div>
+      {%- endcapture -%}
+
+      {%- if stacked -%}
+        <div class="dt-deal-group" {{ block.shopify_attributes }}>
+          <div class="dt-deal-group__head">
+            <h3 class="dt-deal-group__title">{{ block.settings.label | escape }}</h3>
+            {%- if c != blank -%}
+              <a href="{{ c.url }}" class="dt-link-arrow">View all {{ block.settings.label | downcase | escape }} →</a>
+            {%- endif -%}
+          </div>
+          <div class="dt-product-grid">{{ grid }}</div>
+        </div>
+      {%- else -%}
+        <div
+          class="dt-product-grid"
+          role="tabpanel"
+          id="Panel-{{ block.id }}"
+          aria-labelledby="Tab-{{ block.id }}"
+          {% unless block.id == tab_ids.first %}
+            hidden
+          {% endunless %}
+        >
+          {{ grid }}
+        </div>
+      {%- endif -%}
     {%- endfor -%}
   </div>
 </section>
@@ -103,31 +126,41 @@
       "default": "Today's top deals"
     },
     {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "stacked", "label": "Stacked (all lists shown)" },
+        { "value": "tabs", "label": "Tabs (one list at a time)" }
+      ],
+      "default": "stacked"
+    },
+    {
       "type": "range",
       "id": "products_to_show",
       "min": 2,
       "max": 16,
       "step": 1,
-      "label": "Products per tab",
+      "label": "Products per list",
       "default": 4
     }
   ],
   "blocks": [
     {
       "type": "tab",
-      "name": "Tab",
+      "name": "Product list",
       "settings": [
         {
           "type": "text",
           "id": "label",
-          "label": "Tab label",
+          "label": "Heading / tab label",
           "default": "Best sellers"
         },
         {
           "type": "collection",
           "id": "collection",
           "label": "Collection",
-          "info": "This tab shows only products from this collection. Tabs without a collection are hidden on the storefront."
+          "info": "This list shows only in-stock products from this collection. Lists without a collection are hidden on the storefront."
         }
       ]
     }

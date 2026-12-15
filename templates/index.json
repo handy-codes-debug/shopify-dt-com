@@ -241,6 +241,7 @@
       ],
       "settings": {
         "heading": "Today's top deals",
+        "layout": "stacked",
         "products_to_show": 4
       }
     },

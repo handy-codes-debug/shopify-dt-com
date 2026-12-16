@@ -11,6 +11,9 @@
   "current": {
     "min_page_margin": 34,
     "input_corner_radius": 7,
+    "card_image_fit": "contain",
+    "card_image_zoom": 85,
+    "card_image_bg": "#FFFFFF",
     "content_for_index": []
   }
 }

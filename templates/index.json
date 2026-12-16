@@ -207,7 +207,7 @@
         "heading": "Shop by category",
         "subheading": "Eight core collections — everything you need for a complete build.",
         "link_label": "View all products",
-        "link": "/collections/all-products"
+        "link": "shopify://collections/shop-all-products"
       }
     },
     "promo": {

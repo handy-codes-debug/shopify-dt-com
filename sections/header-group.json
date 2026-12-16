@@ -23,6 +23,8 @@
         "logo_width": 200,
         "menu": "main-menu",
         "show_shop_all": true,
+        "shop_all_label": "Shop all",
+        "shop_all_link": "shopify://collections/shop-all-products",
         "highlight_title": "Deals",
         "wishlist_url": "",
         "search_collections": [

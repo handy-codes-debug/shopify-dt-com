@@ -328,6 +328,7 @@
     },
     "guides": {
       "type": "blog-posts",
+      "disabled": true,
       "settings": {
         "heading": "Guides & news",
         "blog": "",

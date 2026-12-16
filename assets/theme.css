@@ -1322,7 +1322,8 @@ button {
 .dt-category-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: var(--dt-cat-fit, cover);
+  transform: scale(var(--dt-cat-zoom, 1));
 }
 .dt-category-card__body {
   display: flex;

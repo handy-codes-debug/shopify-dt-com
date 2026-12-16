@@ -22,7 +22,7 @@
         "button_1_label": "Shop Boxing Day deals",
         "button_1_link": "shopify://collections/on-sale",
         "button_2_label": "Browse all categories",
-        "button_2_link": "/collections",
+        "button_2_link": "shopify://collections",
         "overlay": 50
       }
     },

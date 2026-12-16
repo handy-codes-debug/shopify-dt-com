@@ -180,13 +180,42 @@
       if (event.key === 'Escape' && drawer && drawer.classList.contains('is-open')) closeDrawer();
     });
 
+    // Products per page is carried in ?view=24 (alternate collection template).
+    var currentView = new URLSearchParams(window.location.search).get('view');
+
     function submitFilters() {
       if (!form) return;
       var params = new URLSearchParams();
       new FormData(form).forEach(function (value, key) {
         if (value !== '') params.append(key, value);
       });
+      if (currentView) params.set('view', currentView);
       window.location.search = params.toString();
+    }
+
+    var perPage = document.querySelector('[data-per-page-select]');
+    if (perPage) {
+      perPage.addEventListener('change', function () {
+        var params = new URLSearchParams(window.location.search);
+        if (perPage.value === perPage.getAttribute('data-default')) {
+          params.delete('view');
+        } else {
+          params.set('view', perPage.value);
+        }
+        params.delete('page');
+        window.location.search = params.toString();
+      });
+    }
+
+    // Keep the page size on pagination and “remove filter” links.
+    if (currentView) {
+      document.querySelectorAll('.dt-pagination a[href], .dt-chips a[href], .dt-filters__clear').forEach(function (link) {
+        var url = new URL(link.getAttribute('href'), window.location.origin);
+        if (!url.searchParams.has('view')) {
+          url.searchParams.set('view', currentView);
+          link.setAttribute('href', url.pathname + url.search);
+        }
+      });
     }
 
     if (form) {

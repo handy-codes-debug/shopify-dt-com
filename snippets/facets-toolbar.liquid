@@ -6,6 +6,8 @@
   @param {object} paginate - The paginate object
   @param {string} [sort_by] - Current sort value
   @param {object[]} [sort_options] - Available sort options
+  @param {number} [per_page] - Current products per page (collection only)
+  @param {string[]} [per_page_options] - Choices for the “Show” select (collection only)
 
   @example
   {% render 'facets-toolbar', results: collection, paginate: paginate, sort_by: collection.sort_by, sort_options: collection.sort_options %}
@@ -75,6 +77,23 @@
   <div class="dt-toolbar__right">
     {%- if paginate.items > 0 -%}
       <span class="dt-toolbar__count">Showing {{ first_item }}–{{ last_item }} of {{ paginate.items }}</span>
+    {%- endif -%}
+
+    {%- if per_page_options.size > 0 -%}
+      <label for="PerPage" class="dt-toolbar__label">Show</label>
+      <select id="PerPage" class="dt-select dt-select--narrow" data-per-page-select data-default="{{ per_page_options.first }}">
+        {%- for n in per_page_options -%}
+          {%- assign n_num = n | plus: 0 -%}
+          <option
+            value="{{ n }}"
+            {% if n_num == per_page %}
+              selected
+            {% endif %}
+          >
+            {{ n }}
+          </option>
+        {%- endfor -%}
+      </select>
     {%- endif -%}
 
     {%- if sort_options.size > 0 -%}

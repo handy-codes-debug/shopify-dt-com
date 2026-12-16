@@ -11,6 +11,15 @@
 {%- liquid
   assign pill_menu = linklists[collection.handle]
   assign guide = collection.metafields.custom.buying_guide
+
+  # Products per page: the shopper picks it from the toolbar “Show” select,
+  # which loads ?view=24 / 36 / 48 (templates/collection.<n>.json).
+  # Without a view the section setting is used (default 12).
+  assign per_page_options = '12,24,36,48' | split: ','
+  assign per_page = section.settings.per_page
+  if per_page_options contains template.suffix
+    assign per_page = template.suffix | plus: 0
+  endif
 -%}
 
 <div class="dt-container dt-page-pad">
@@ -41,7 +50,7 @@
     </ul>
   {%- endif -%}
 
-  {%- paginate collection.products by section.settings.per_page -%}
+  {%- paginate collection.products by per_page -%}
     <div class="dt-results{% if collection.filters.size == 0 %} dt-results--no-filters{% endif %}">
       {%- render 'facets-sidebar',
         results: collection,
@@ -55,7 +64,9 @@
           results: collection,
           paginate: paginate,
           sort_by: collection.sort_by,
-          sort_options: collection.sort_options
+          sort_options: collection.sort_options,
+          per_page: per_page,
+          per_page_options: per_page_options
         -%}
 
         <div class="dt-product-grid dt-product-grid--results" data-product-grid>
@@ -107,7 +118,8 @@
       "min": 8,
       "max": 48,
       "step": 4,
-      "label": "Products per page",
+      "label": "Default products per page",
+      "info": "Shoppers can switch to 12, 24, 36 or 48 from the Show menu.",
       "default": 12
     },
     {

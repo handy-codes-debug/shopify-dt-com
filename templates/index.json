@@ -103,6 +103,8 @@
             "title": "Graphics Cards",
             "short_label": "GPUs",
             "blurb": "From 1080p value cards to flagship 4K performance.",
+            "image_fit": "contain",
+            "image_zoom": 100,
             "icon": "gpu"
           }
         },
@@ -113,6 +115,8 @@
             "title": "Processors",
             "short_label": "CPUs",
             "blurb": "Intel and AMD desktop CPUs for gaming and work.",
+            "image_fit": "contain",
+            "image_zoom": 100,
             "icon": "cpu"
           }
         },
@@ -123,6 +127,8 @@
             "title": "Motherboards",
             "short_label": "motherboards",
             "blurb": "AM5, LGA1851 and more, in ATX, mATX and ITX.",
+            "image_fit": "contain",
+            "image_zoom": 100,
             "icon": "motherboard"
           }
         },
@@ -133,6 +139,8 @@
             "title": "Memory",
             "short_label": "RAM",
             "blurb": "DDR5 and DDR4 kits, tuned for EXPO and XMP.",
+            "image_fit": "cover",
+            "image_zoom": 100,
             "icon": "ram"
           }
         },
@@ -143,6 +151,8 @@
             "title": "Storage",
             "short_label": "storage",
             "blurb": "NVMe SSDs, SATA drives and high-capacity HDDs.",
+            "image_fit": "cover",
+            "image_zoom": 100,
             "icon": "ssd"
           }
         },
@@ -153,6 +163,8 @@
             "title": "Monitors",
             "short_label": "Monitors",
             "blurb": "Gaming, office and creator displays from 1080p to 4K and ultrawide.",
+            "image_fit": "contain",
+            "image_zoom": 100,
             "icon": "monitor"
           }
         },
@@ -163,6 +175,8 @@
             "title": "Desktop PC",
             "short_label": "PC",
             "blurb": "Prebuilt gaming and office desktops, ready to plug in and play.",
+            "image_fit": "contain",
+            "image_zoom": 100,
             "icon": "desktop"
           }
         },
@@ -173,6 +187,8 @@
             "title": "Notebooks",
             "short_label": "notebooks",
             "blurb": "Laptops for work, school and gaming on the go.",
+            "image_fit": "contain",
+            "image_zoom": 100,
             "icon": "laptop"
           }
         }

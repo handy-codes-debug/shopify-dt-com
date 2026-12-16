@@ -8,5 +8,9 @@
  * ------------------------------------------------------------
  */
 {
-  "current": {}
+  "current": {
+    "min_page_margin": 34,
+    "input_corner_radius": 7,
+    "content_for_index": []
+  }
 }

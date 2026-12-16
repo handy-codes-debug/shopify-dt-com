@@ -1,0 +1,37 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "pf-96fc59bb": {
+      "type": "pf-96fc59bb",
+      "settings": {
+        "pf_cabc51a1_value": "35 Riviera Drive unit 12. Ontario, Markham L3R 8N4, Canada\r\r",
+        "pf_132ea90f_placeholder": "Enter your Order ID if you have",
+        "pf_d849cef2_placeholder": "Enter your phone number",
+        "pf_c931ee4e_placeholder": "Enter your first name",
+        "pf_65e9a7d3_value": "CONTACT INFORMATION",
+        "pf_05db40ab_placeholder": "Enter your message",
+        "pf_7ae5f291_value": "cs@dealtargets.com",
+        "pf_9d4d53cf_value": "SEND US A MESSAGE",
+        "pf_cd58557b_placeholder": "Enter your mail",
+        "pf_a1c55b7a_value": "647-660-6488",
+        "pf_165fc931_label_text": "Full Name",
+        "pf_4357132e_label_text": "Order ID",
+        "pf_df9a05db_label_text": "Message",
+        "pf_3c892a7d_value": "Submit",
+        "pf_7be1d849_label_text": "Phone",
+        "pf_ee4ecd58_label_text": "Email"
+      }
+    }
+  },
+  "order": [
+    "pf-96fc59bb"
+  ]
+}

@@ -18,7 +18,7 @@
         "announcement_left": "All prices in USD",
         "announcement_text": "Select your components · Boxing Day deals are on now!",
         "announcement_link_label": "Shop deals",
-        "announcement_link": "",
+        "announcement_link": "shopify://collections/on-sale",
         "utility_menu": "",
         "logo_width": 200,
         "menu": "main-menu",
@@ -36,7 +36,8 @@
           "storage-homepage",
           "video-cards-homepage"
         ],
-        "search_label": "description"
+        "search_label": "description",
+        "show_theme_toggle": true
       }
     }
   },

@@ -1300,7 +1300,7 @@ button {
   overflow: hidden;
   border: 1px solid var(--dt-line);
   border-radius: var(--dt-radius);
-  background: var(--dt-surface);
+  background: #fff;
   color: var(--dt-ink);
   text-decoration: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -1318,6 +1318,10 @@ button {
   overflow: hidden;
   background: var(--dt-tile);
   color: var(--dt-ink);
+}
+/* White behind product photos (they have white backgrounds); grey stays for the icon placeholder. */
+.dt-category-card__media:has(img) {
+  background: #fff;
 }
 .dt-category-card__media img {
   width: 100%;

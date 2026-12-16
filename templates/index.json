@@ -255,7 +255,7 @@
             "title": "Free compatibility check",
             "text": "Send us your parts list. We'll confirm socket, chipset, clearance and power before you check out.",
             "link_label": "Send your parts list",
-            "link": ""
+            "link": "shopify://pages/contact-us"
           }
         },
         "f2": {
@@ -265,7 +265,7 @@
             "title": "Business & bulk orders",
             "text": "Volume quotes for system builders, IT teams and schools — with invoicing that works for your accounts team.",
             "link_label": "Request a quote",
-            "link": ""
+            "link": "shopify://pages/contact-us"
           }
         },
         "f3": {
@@ -274,8 +274,8 @@
             "icon": "book",
             "title": "Build guides",
             "text": "Plain-language guides on choosing a PSU, picking RAM speeds and your first build, start to finish.",
-            "link_label": "Read the guides",
-            "link": ""
+            "link_label": "Contact Our Team",
+            "link": "shopify://pages/contact-us"
           }
         }
       },

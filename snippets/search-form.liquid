@@ -8,6 +8,7 @@
 
   @param {string} id_prefix - Unique prefix for input ids
   @param {object[]} [categories] - Collections for the category select
+  @param {string} [category_label] - 'title' (default) or 'description' for each category option
   @param {boolean} [compact] - Hide the category select
   @param {string} [placeholder] - Input placeholder
   @param {string} [class] - Extra CSS class
@@ -39,7 +40,16 @@
               selected
             {% endif %}
           >
-            {{- c.title | remove: ' - Homepage' | remove: ' Homepage' | remove: ' homepage' | escape -}}
+            {%- liquid
+              assign cat_label = c.title | remove: ' - Homepage' | remove: ' Homepage' | remove: ' homepage'
+              if category_label == 'description'
+                assign cat_desc = c.description | strip_html | strip_newlines | strip
+                if cat_desc != blank
+                  assign cat_label = cat_desc | truncate: 40
+                endif
+              endif
+            -%}
+            {{- cat_label | escape -}}
           </option>
         {%- endfor -%}
       </select>

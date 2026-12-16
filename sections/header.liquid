@@ -56,7 +56,7 @@
       {%- endif -%}
     </a>
 
-    {%- render 'search-form', id_prefix: 'hdr', class: 'dt-header__search', categories: section.settings.search_collections -%}
+    {%- render 'search-form', id_prefix: 'hdr', class: 'dt-header__search', categories: section.settings.search_collections, category_label: section.settings.search_label -%}
 
     <nav class="dt-header__actions" aria-label="Account">
       {%- if shop.customer_accounts_enabled -%}
@@ -300,6 +300,17 @@
       "id": "search_collections",
       "label": "Search category dropdown",
       "info": "Listed after “All categories”. Leave empty to list product types instead."
+    },
+    {
+      "type": "select",
+      "id": "search_label",
+      "label": "Category dropdown shows",
+      "options": [
+        { "value": "title", "label": "Collection title" },
+        { "value": "description", "label": "Collection description" }
+      ],
+      "default": "title",
+      "info": "Descriptions are cut to 40 characters. A collection without a description shows its title."
     }
   ]
 }

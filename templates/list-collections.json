@@ -11,7 +11,25 @@
   "sections": {
     "main": {
       "type": "collections",
-      "settings": {}
+      "settings": {
+        "heading": "All components",
+        "subheading": "",
+        "collections": [
+          "desktop-pc-homepage",
+          "memory-homepage",
+          "monitor-homepage",
+          "motherboards-homepage",
+          "network-homepage",
+          "notebook-homepage",
+          "processors-homepage",
+          "storage-homepage",
+          "video-cards-homepage"
+        ],
+        "show_description": true,
+        "show_count": true,
+        "image_fit": "cover",
+        "image_zoom": 100
+      }
     }
   },
   "order": [

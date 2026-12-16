@@ -35,7 +35,8 @@
           "processors-homepage",
           "storage-homepage",
           "video-cards-homepage"
-        ]
+        ],
+        "search_label": "description"
       }
     }
   },

@@ -113,9 +113,9 @@
     <ul class="dt-container dt-nav__list">
       {%- if section.settings.show_shop_all -%}
         <li class="dt-nav__item">
-          <a href="{{ routes.all_products_collection_url }}" class="dt-nav__link dt-nav__link--strong">
+          <a href="{{ section.settings.shop_all_link | default: routes.all_products_collection_url }}" class="dt-nav__link dt-nav__link--strong">
             {%- render 'icon', name: 'menu', size: 18, stroke: 2 -%}
-            Shop all
+            {{ section.settings.shop_all_label | default: 'Shop all' | escape }}
           </a>
         </li>
       {%- endif -%}
@@ -297,6 +297,18 @@
       "id": "show_shop_all",
       "label": "Show “Shop all” link",
       "default": true
+    },
+    {
+      "type": "text",
+      "id": "shop_all_label",
+      "label": "“Shop all” label",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "shop_all_link",
+      "label": "“Shop all” link",
+      "info": "Leave empty to use /collections/all."
     },
     {
       "type": "text",

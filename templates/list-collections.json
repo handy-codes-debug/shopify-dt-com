@@ -12,7 +12,7 @@
     "main": {
       "type": "collections",
       "settings": {
-        "heading": "All components",
+        "heading": "Browse by Category",
         "subheading": "",
         "collections": [
           "desktop-pc-homepage",
@@ -27,7 +27,7 @@
         ],
         "show_description": true,
         "show_count": true,
-        "image_fit": "cover",
+        "image_fit": "contain",
         "image_zoom": 100
       }
     }

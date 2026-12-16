@@ -321,6 +321,7 @@
         "q2",
         "q3"
       ],
+      "disabled": true,
       "settings": {
         "heading": "What builders say",
         "summary": "4.8 average from verified reviews"

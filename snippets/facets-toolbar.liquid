@@ -8,6 +8,7 @@
   @param {object[]} [sort_options] - Available sort options
   @param {number} [per_page] - Current products per page (collection only)
   @param {string[]} [per_page_options] - Choices for the “Show” select (collection only)
+  @param {number} [total_count] - In-stock product count; replaces the “Showing x–y of n” text (collection only)
 
   @example
   {% render 'facets-toolbar', results: collection, paginate: paginate, sort_by: collection.sort_by, sort_options: collection.sort_options %}
@@ -75,7 +76,9 @@
   </div>
 
   <div class="dt-toolbar__right">
-    {%- if paginate.items > 0 -%}
+    {%- if total_count != blank -%}
+      <span class="dt-toolbar__count">{{ total_count }} {{ total_count | pluralize: 'product', 'products' }} in stock</span>
+    {%- elsif paginate.items > 0 -%}
       <span class="dt-toolbar__count">Showing {{ first_item }}–{{ last_item }} of {{ paginate.items }}</span>
     {%- endif -%}
 

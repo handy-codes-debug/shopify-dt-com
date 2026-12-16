@@ -20,6 +20,23 @@
   if per_page_options contains template.suffix
     assign per_page = template.suffix | plus: 0
   endif
+
+  # In-stock product count. Sold-out products are hidden, so the count comes
+  # from the Availability filter's “In stock” value (it respects the other
+  # active filters). Needs the Availability filter enabled in Search &
+  # Discovery; it is hidden from shoppers in the sidebar. Without it, fall
+  # back to Shopify's total.
+  assign in_stock_count = collection.products_count
+  for filter in collection.filters
+    if filter.param_name == 'filter.v.availability'
+      assign in_stock_count = 0
+      for value in filter.values
+        if value.value == '1'
+          assign in_stock_count = value.count
+        endif
+      endfor
+    endif
+  endfor
 -%}
 
 <div class="dt-container dt-page-pad">
@@ -38,7 +55,7 @@
         <div class="dt-page-head__desc">{{ collection.description }}</div>
       {%- endif -%}
     </div>
-    <span class="dt-muted dt-small">{{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }}</span>
+    <span class="dt-muted dt-small">{{ in_stock_count }} {{ in_stock_count | pluralize: 'product', 'products' }}</span>
   </div>
 
   {%- if pill_menu.links.size > 0 -%}
@@ -56,7 +73,7 @@
         results: collection,
         clear_url: collection.url,
         sort_by: collection.sort_by,
-        results_count: collection.products_count
+        results_count: in_stock_count
       -%}
 
       <section class="dt-results__main" aria-label="Products">
@@ -66,7 +83,8 @@
           sort_by: collection.sort_by,
           sort_options: collection.sort_options,
           per_page: per_page,
-          per_page_options: per_page_options
+          per_page_options: per_page_options,
+          total_count: in_stock_count
         -%}
 
         <div class="dt-product-grid dt-product-grid--results" data-product-grid>

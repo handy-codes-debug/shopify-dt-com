@@ -1,6 +1,15 @@
 {% comment %}
-  Generic content page (About, Contact, Help, etc.).
+  Generic content page (About, Contact, Help, etc.). Text pages use a
+  readable column; contact pages (handle contains “contact”) and pages with
+  “Full page width” on use the whole container width.
 {% endcomment %}
+
+{%- liquid
+  assign wide = section.settings.full_width
+  if page.handle contains 'contact'
+    assign wide = true
+  endif
+-%}
 
 <div class="dt-container dt-page-pad">
   <nav class="dt-breadcrumb" aria-label="Breadcrumb">
@@ -9,7 +18,7 @@
     <span aria-current="page">{{ page.title | escape }}</span>
   </nav>
 
-  <article class="dt-panel dt-page-article">
+  <article class="dt-panel dt-page-article{% if wide %} dt-page-article--wide{% endif %}">
     <h1 class="dt-h1">{{ page.title | escape }}</h1>
     <div class="dt-rte">{{ page.content }}</div>
   </article>
@@ -18,6 +27,14 @@
 {% schema %}
 {
   "name": "Page",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full page width",
+      "info": "Contact pages are always full width.",
+      "default": false
+    }
+  ]
 }
 {% endschema %}

@@ -1,0 +1,14 @@
+{%- doc -%}
+  Browser tab icon. Uses the uploaded Favicon from Theme settings when set,
+  otherwise the DealTargets target mark in assets/favicon.svg.
+
+  @example
+  {% render 'favicon' %}
+{%- enddoc -%}
+
+{%- if settings.favicon != blank -%}
+  <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+  <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+{%- else -%}
+  <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+{%- endif -%}

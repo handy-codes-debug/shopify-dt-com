@@ -8,6 +8,17 @@
     "theme_support_url": "https://support.shopify.com/"
   },
   {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Square PNG, 180 × 180 px or larger. Leave empty to use the DealTargets target mark."
+      }
+    ]
+  },
+  {
     "name": "Colors",
     "settings": [
       {

@@ -2900,6 +2900,9 @@ a.dt-pagination__item:hover {
   max-width: 920px;
   padding: 40px 48px;
 }
+.dt-page-article--wide {
+  max-width: none;
+}
 .dt-page-article .dt-h1 {
   margin-bottom: 20px;
 }

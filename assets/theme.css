@@ -2903,6 +2903,23 @@ a.dt-pagination__item:hover {
 .dt-page-article--wide {
   max-width: none;
 }
+
+/* PageFly pages: match the theme's page width so content lines up with the
+   header and footer (PageFly sets its own container width inline as --cw). */
+#__pf [style*="--cw"] {
+  --cw: calc(var(--page-width) - (var(--page-margin) * 2)) !important;
+}
+#__pf {
+  padding-block: 32px 64px;
+}
+@media (max-width: 749px) {
+  #__pf [style*="--cw"] {
+    --cw: calc(100vw - 32px) !important;
+  }
+  #__pf {
+    padding-block: 20px 40px;
+  }
+}
 .dt-page-article .dt-h1 {
   margin-bottom: 20px;
 }

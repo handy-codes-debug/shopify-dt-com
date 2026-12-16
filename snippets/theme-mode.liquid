@@ -1,0 +1,43 @@
+{%- doc -%}
+  Light/dark mode. Runs in <head> before the CSS so the page never flashes
+  the wrong colours. With no saved choice the store follows the device
+  setting (prefers-color-scheme in theme.css). The header button
+  ([data-theme-toggle]) saves 'light' or 'dark' to html[data-theme].
+{%- enddoc -%}
+<script>
+  (function () {
+    var KEY = 'dt-theme';
+    var root = document.documentElement;
+    var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+    function saved() {
+      try { return localStorage.getItem(KEY); } catch (e) { return null; }
+    }
+    function isDark() {
+      var t = root.getAttribute('data-theme');
+      if (t) return t === 'dark';
+      return !!(media && media.matches);
+    }
+    function syncButtons() {
+      var label = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
+      document.querySelectorAll('[data-theme-toggle]').forEach(function (btn) {
+        btn.setAttribute('aria-label', label);
+        btn.setAttribute('title', label);
+      });
+    }
+
+    var s = saved();
+    if (s === 'light' || s === 'dark') root.setAttribute('data-theme', s);
+
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('[data-theme-toggle]');
+      if (!btn) return;
+      var next = isDark() ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem(KEY, next); } catch (err) {}
+      syncButtons();
+    });
+    document.addEventListener('DOMContentLoaded', syncButtons);
+    if (media && media.addEventListener) media.addEventListener('change', syncButtons);
+  })();
+</script>

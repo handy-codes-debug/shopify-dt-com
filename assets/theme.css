@@ -28,12 +28,108 @@
   --dt-success: #15803d;
   --dt-warn: #b45309;
 
+  /* Role tokens (re-pointed in dark mode below) */
+  --dt-fill: var(--dt-ink);          /* dark buttons, badges, active chips */
+  --dt-fill-hover: var(--dt-ink-3);
+  --dt-band: var(--dt-ink);          /* announcement, hero, promo, footer */
+  --dt-on-accent: var(--dt-ink);     /* text on orange */
+  --dt-photo-bg: #ffffff;            /* behind product photos */
+  color-scheme: light;
+
   --dt-font-display: 'Space Grotesk', Inter, system-ui, sans-serif;
   --dt-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --dt-radius-sm: 8px;
   --dt-radius: 14px;
   --dt-radius-lg: 16px;
+}
+
+/* ---------- Dark mode ----------
+   Follows the device setting unless the shopper picked a theme with the
+   header toggle (html[data-theme="light" | "dark"], set in layout/theme.liquid).
+   Both blocks below must stay identical. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --color-background: #131417;
+    --color-foreground: #ececee;
+    --dt-page: #131417;
+    --dt-ink: #ececee;
+    --dt-ink-2: #d6d7da;
+    --dt-ink-3: #c4c5c8;
+    --dt-muted: #a3a5aa;
+    --dt-line: #2c2f34;
+    --dt-line-2: #3d4046;
+    --dt-surface: #1c1e22;
+    --dt-tile: #26282d;
+    --dt-tile-2: #2c2f34;
+    --dt-segment: #26282d;
+    --dt-accent-text: #ff8a47;
+    --dt-accent-deep: #ffa36b;
+    --dt-accent-soft: #3a2316;
+    --dt-success: #4ade80;
+    --dt-warn: #fbbf24;
+    --dt-fill: #383b41;
+    --dt-fill-hover: #474a51;
+    --dt-band: #0b0c0e;
+    --dt-on-accent: #1f2125;
+    --dt-card-img-bg: #ffffff;
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-background: #131417;
+  --color-foreground: #ececee;
+  --dt-page: #131417;
+  --dt-ink: #ececee;
+  --dt-ink-2: #d6d7da;
+  --dt-ink-3: #c4c5c8;
+  --dt-muted: #a3a5aa;
+  --dt-line: #2c2f34;
+  --dt-line-2: #3d4046;
+  --dt-surface: #1c1e22;
+  --dt-tile: #26282d;
+  --dt-tile-2: #2c2f34;
+  --dt-segment: #26282d;
+  --dt-accent-text: #ff8a47;
+  --dt-accent-deep: #ffa36b;
+  --dt-accent-soft: #3a2316;
+  --dt-success: #4ade80;
+  --dt-warn: #fbbf24;
+  --dt-fill: #383b41;
+  --dt-fill-hover: #474a51;
+  --dt-band: #0b0c0e;
+  --dt-on-accent: #1f2125;
+  --dt-card-img-bg: #ffffff;
+}
+/* Product photos sit on white tiles in dark mode too. */
+:root[data-theme='dark'] :is(.dt-card__media, .dt-spotlight__media, .dt-gallery__stage, .dt-gallery__thumb, .dt-hero__deal-thumb, .dt-cart__thumb) {
+  background: var(--dt-photo-bg);
+  color: #1f2125;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) :is(.dt-card__media, .dt-spotlight__media, .dt-gallery__stage, .dt-gallery__thumb, .dt-hero__deal-thumb, .dt-cart__thumb) {
+    background: var(--dt-photo-bg);
+    color: #1f2125;
+  }
+}
+
+/* Dark-mode logo image (only rendered when one is uploaded). */
+.dt-logo__img--dark { display: none; }
+:root[data-theme='dark'] .dt-logo__img--dark { display: block; }
+:root[data-theme='dark'] .dt-logo__img--light:has(+ .dt-logo__img--dark) { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .dt-logo__img--dark { display: block; }
+  :root:not([data-theme='light']) .dt-logo__img--light:has(+ .dt-logo__img--dark) { display: none; }
+}
+
+/* Header light/dark toggle: show the icon for the mode you'd switch to. */
+.dt-theme-toggle .dt-theme-toggle__sun { display: none; }
+:root[data-theme='dark'] .dt-theme-toggle .dt-theme-toggle__sun { display: block; }
+:root[data-theme='dark'] .dt-theme-toggle .dt-theme-toggle__moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .dt-theme-toggle .dt-theme-toggle__sun { display: block; }
+  :root:not([data-theme='light']) .dt-theme-toggle .dt-theme-toggle__moon { display: none; }
 }
 
 /* ---------- Base ---------- */
@@ -87,7 +183,7 @@ button {
   z-index: 100;
   padding: 10px 16px;
   border-radius: var(--dt-radius-sm);
-  background: var(--dt-ink);
+  background: var(--dt-fill);
   color: #fff;
 }
 .dt-skip-link:focus {
@@ -229,23 +325,23 @@ button {
 }
 .dt-btn--accent {
   background: var(--dt-accent);
-  color: var(--dt-ink);
+  color: var(--dt-on-accent);
 }
 .dt-btn--accent:hover {
   background: var(--dt-accent-strong);
-  color: var(--dt-ink);
+  color: var(--dt-on-accent);
 }
 .dt-btn--dark {
-  background: var(--dt-ink);
+  background: var(--dt-fill);
   color: #fff;
 }
 .dt-btn--dark:hover {
-  background: var(--dt-ink-3);
+  background: var(--dt-fill-hover);
   color: #fff;
 }
 .dt-btn--light {
   background: #fff;
-  color: var(--dt-ink);
+  color: #1f2125;
 }
 .dt-btn--outline {
   border-color: var(--dt-line-2);
@@ -454,8 +550,8 @@ button {
   color: var(--dt-ink);
 }
 .dt-pill.is-active {
-  border-color: var(--dt-ink);
-  background: var(--dt-ink);
+  border-color: var(--dt-fill);
+  background: var(--dt-fill);
   color: #fff;
   font-weight: 600;
 }
@@ -464,7 +560,7 @@ button {
    Header
    ========================================================================== */
 .dt-announcement {
-  background: var(--dt-ink);
+  background: var(--dt-band);
   color: #fff;
   font-size: 14px;
 }
@@ -615,7 +711,7 @@ button {
   width: 52px;
   border: 0;
   background: var(--dt-accent);
-  color: var(--dt-ink);
+  color: var(--dt-on-accent);
   cursor: pointer;
 }
 .dt-search__btn:hover {
@@ -655,6 +751,14 @@ button {
   width: 44px;
   padding: 0;
 }
+button.dt-header__action {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+button.dt-header__action:hover {
+  background: var(--dt-page);
+}
 .dt-header__cart {
   display: flex;
   align-items: center;
@@ -662,14 +766,14 @@ button {
   min-height: 44px;
   padding: 0 14px;
   border-radius: var(--dt-radius-sm);
-  background: var(--dt-ink);
+  background: var(--dt-fill);
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
 }
 .dt-header__cart:hover {
-  background: var(--dt-ink-3);
+  background: var(--dt-fill-hover);
   color: #fff;
 }
 .dt-header__cart-count {
@@ -681,7 +785,7 @@ button {
   padding: 0 6px;
   border-radius: 11px;
   background: var(--dt-accent);
-  color: var(--dt-ink);
+  color: var(--dt-on-accent);
   font-size: 12px;
   font-weight: 700;
 }
@@ -937,7 +1041,7 @@ button {
    Footer
    ========================================================================== */
 .dt-footer {
-  background: var(--dt-ink);
+  background: var(--dt-band);
   color: #fff;
 }
 .dt-footer a {
@@ -1105,7 +1209,7 @@ button {
    Home sections
    ========================================================================== */
 .dt-hero {
-  background: var(--dt-ink);
+  background: var(--dt-band);
   color: #fff;
 }
 .dt-hero__inner {
@@ -1192,7 +1296,7 @@ button {
   max-width: calc(100% - 48px);
   padding: 14px 18px;
   border-radius: 12px;
-  background: #fff;
+  background: var(--dt-surface);
   color: var(--dt-ink);
   text-decoration: none;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
@@ -1300,7 +1404,7 @@ button {
   overflow: hidden;
   border: 1px solid var(--dt-line);
   border-radius: var(--dt-radius);
-  background: #fff;
+  background: var(--dt-surface);
   color: var(--dt-ink);
   text-decoration: none;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -1361,7 +1465,7 @@ button {
   gap: 40px;
   padding: 56px;
   border-radius: 18px;
-  background: var(--dt-ink);
+  background: var(--dt-band);
   color: #fff;
 }
 .dt-promo__copy {
@@ -1376,7 +1480,7 @@ button {
   padding: 6px 10px;
   border-radius: 6px;
   background: var(--dt-accent);
-  color: var(--dt-ink);
+  color: var(--dt-on-accent);
   font-family: var(--dt-font-mono);
   font-size: 12px;
   letter-spacing: 0.08em;
@@ -1430,7 +1534,7 @@ button {
   width: 100%;
   margin: 0;
   overflow: hidden;
-  background: var(--dt-ink);
+  background: var(--dt-band);
   color: #fff;
 }
 .dt-img-banner > * {
@@ -1548,7 +1652,7 @@ button {
   overflow: hidden;
   border: 1px solid var(--dt-dark-line);
   border-radius: var(--dt-radius-lg);
-  background: #fff;
+  background: var(--dt-surface);
   color: var(--dt-ink);
 }
 .dt-spotlight__media {
@@ -1579,13 +1683,13 @@ button {
 }
 .dt-spotlight__label {
   left: 16px;
-  background: var(--dt-ink);
+  background: var(--dt-fill);
   color: #fff;
 }
 .dt-spotlight__save {
   right: 16px;
   background: var(--dt-accent);
-  color: var(--dt-ink);
+  color: var(--dt-on-accent);
   font-weight: 700;
 }
 .dt-spotlight__body {
@@ -1905,7 +2009,7 @@ button {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 6px;
-  background: var(--dt-ink);
+  background: var(--dt-fill);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -2185,7 +2289,7 @@ button {
   cursor: pointer;
 }
 .dt-view-toggle button.is-active {
-  background: var(--dt-ink);
+  background: var(--dt-fill);
   color: #fff;
 }
 
@@ -2213,8 +2317,8 @@ a.dt-pagination__item:hover {
   color: var(--dt-ink);
 }
 .dt-pagination__item.is-current {
-  border-color: var(--dt-ink);
-  background: var(--dt-ink);
+  border-color: var(--dt-fill);
+  background: var(--dt-fill);
   color: #fff;
   font-weight: 600;
 }
@@ -2502,13 +2606,13 @@ a.dt-pagination__item:hover {
   overflow: hidden;
 }
 .dt-buybox__dynamic .shopify-payment-button__button--unbranded {
-  background: var(--dt-ink);
+  background: var(--dt-fill);
   color: #fff;
   font-weight: 600;
   font-size: 16px;
 }
 .dt-buybox__dynamic .shopify-payment-button__button--unbranded:hover:not([disabled]) {
-  background: var(--dt-ink-3);
+  background: var(--dt-fill-hover);
 }
 .dt-buybox__dynamic .shopify-payment-button__more-options {
   margin-top: 8px;
@@ -2978,7 +3082,7 @@ a.dt-pagination__item:hover {
   justify-content: center;
   min-height: 100svh;
   padding: 24px 16px;
-  background: var(--dt-ink);
+  background: var(--dt-band);
 }
 .dt-password__card {
   display: flex;

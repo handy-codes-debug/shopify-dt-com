@@ -1,6 +1,17 @@
 {% comment %}
-  All collections page (list-collections template).
+  All collections page (list-collections template, /collections).
+  Shows the collections picked in the section settings, in that order.
+  With none picked it lists every collection in the store.
 {% endcomment %}
+
+{%- liquid
+  assign list = section.settings.collections
+  if list == blank or list.size == 0
+    assign list = collections
+  endif
+  assign zoom = section.settings.image_zoom | default: 100 | divided_by: 100.0
+  assign media_style = '--dt-cat-fit: ' | append: section.settings.image_fit | append: '; --dt-cat-zoom: ' | append: zoom | append: ';'
+-%}
 
 <div class="dt-container dt-page-pad">
   <nav class="dt-breadcrumb" aria-label="Breadcrumb">
@@ -10,27 +21,43 @@
   </nav>
 
   <div class="dt-page-head">
-    <h1 class="dt-h1">{{ section.settings.heading | escape }}</h1>
+    <div class="dt-page-head__copy">
+      <h1 class="dt-h1">{{ section.settings.heading | escape }}</h1>
+      {%- if section.settings.subheading != blank -%}
+        <div class="dt-page-head__desc">{{ section.settings.subheading | escape }}</div>
+      {%- endif -%}
+    </div>
   </div>
 
   <div class="dt-category-grid">
-    {%- for collection in collections -%}
-      <a href="{{ collection.url }}" class="dt-category-card">
-        <div class="dt-category-card__media">
-          {%- if collection.featured_image -%}
-            {{ collection.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '400, 600, 800' }}
+    {%- for c in list -%}
+      {%- liquid
+        assign title = c.title | remove: ' - Homepage' | remove: ' Homepage' | remove: ' homepage'
+      -%}
+      <a href="{{ c.url }}" class="dt-category-card">
+        <div class="dt-category-card__media" style="{{ media_style }}">
+          {%- if c.featured_image -%}
+            {{ c.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '400, 600, 800', alt: title }}
           {%- else -%}
-            {%- render 'icon', guess: collection.title, size: 96, stroke: 1.1 -%}
+            {%- render 'icon', guess: title, size: 96, stroke: 1.1 -%}
           {%- endif -%}
         </div>
         <div class="dt-category-card__body">
-          <span class="dt-category-card__title">{{ collection.title | escape }}</span>
-          {%- if collection.description != blank -%}
-            <span class="dt-category-card__blurb">{{ collection.description | strip_html | truncatewords: 15 }}</span>
+          <span class="dt-category-card__title">{{ title | escape }}</span>
+          {%- if section.settings.show_description and c.description != blank -%}
+            <span class="dt-category-card__blurb">{{ c.description | strip_html | truncatewords: 15 }}</span>
           {%- endif -%}
-          <span class="dt-category-card__cta">{{ collection.products_count }} {{ collection.products_count | pluralize: 'product', 'products' }} →</span>
+          <span class="dt-category-card__cta">
+            {%- if section.settings.show_count -%}
+              {{ c.products_count }} {{ c.products_count | pluralize: 'product', 'products' }} →
+            {%- else -%}
+              Shop now →
+            {%- endif -%}
+          </span>
         </div>
       </a>
+    {%- else -%}
+      <p class="dt-muted">No collections yet.</p>
     {%- endfor -%}
   </div>
 </div>
@@ -44,6 +71,54 @@
       "id": "heading",
       "label": "Heading",
       "default": "All components"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading"
+    },
+    {
+      "type": "collection_list",
+      "id": "collections",
+      "label": "Collections to show",
+      "info": "Shown in this order. Leave empty to show every collection."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "Show product count",
+      "info": "Off shows “Shop now →” instead.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Card images"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image fit",
+      "options": [
+        { "value": "cover", "label": "Fill the tile (crop edges)" },
+        { "value": "contain", "label": "Show the whole image" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "range",
+      "id": "image_zoom",
+      "label": "Image zoom",
+      "min": 50,
+      "max": 200,
+      "step": 5,
+      "unit": "%",
+      "default": 100
     }
   ],
   "presets": [{ "name": "Collections list", "category": "DealTargets" }]

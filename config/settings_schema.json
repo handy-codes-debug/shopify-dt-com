@@ -109,6 +109,42 @@
         "default": true
       },
       {
+        "type": "header",
+        "content": "Product card images",
+        "info": "Applies to every product card in the store."
+      },
+      {
+        "type": "select",
+        "id": "card_image_fit",
+        "label": "Image fit",
+        "options": [
+          { "value": "contain", "label": "Show the whole image" },
+          { "value": "cover", "label": "Fill the tile (crop edges)" }
+        ],
+        "default": "contain"
+      },
+      {
+        "type": "range",
+        "id": "card_image_zoom",
+        "label": "Image zoom",
+        "min": 50,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "default": 100,
+        "info": "Below 100% zooms out and adds space around the product."
+      },
+      {
+        "type": "select",
+        "id": "card_image_bg",
+        "label": "Image background",
+        "options": [
+          { "value": "#FFFFFF", "label": "White" },
+          { "value": "#E9E9EA", "label": "Light grey" }
+        ],
+        "default": "#E9E9EA"
+      },
+      {
         "type": "text",
         "id": "best_seller_tag",
         "label": "Product tag for “Best seller” badge",

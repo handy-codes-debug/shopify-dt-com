@@ -11,5 +11,9 @@
     --dt-accent: {{ settings.color_accent | default: '#FF6B1A' }};
     --dt-accent-strong: {{ settings.color_accent_strong | default: '#E8590C' }};
     --dt-accent-text: {{ settings.color_accent_text | default: '#C2410C' }};
+
+    --dt-card-img-fit: {{ settings.card_image_fit | default: 'contain' }};
+    --dt-card-img-zoom: {{ settings.card_image_zoom | default: 100 | divided_by: 100.0 }};
+    --dt-card-img-bg: {{ settings.card_image_bg | default: '#E9E9EA' }};
   }
 {% endstyle %}

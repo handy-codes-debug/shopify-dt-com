@@ -1811,14 +1811,16 @@ button {
   align-items: center;
   justify-content: center;
   height: 200px;
-  background: var(--dt-tile);
+  overflow: hidden;
+  background: var(--dt-card-img-bg, var(--dt-tile));
   color: var(--dt-ink);
   text-decoration: none;
 }
 .dt-card__media img {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: var(--dt-card-img-fit, contain);
+  transform: scale(var(--dt-card-img-zoom, 1));
   mix-blend-mode: multiply;
 }
 .dt-card__badge {

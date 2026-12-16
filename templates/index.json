@@ -128,7 +128,7 @@
             "short_label": "motherboards",
             "blurb": "AM5, LGA1851 and more, in ATX, mATX and ITX.",
             "image_fit": "contain",
-            "image_zoom": 100,
+            "image_zoom": 80,
             "icon": "motherboard"
           }
         },
